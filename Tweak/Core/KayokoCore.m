@@ -10,6 +10,8 @@
 #import "KayokoNotificationKeys.h"
 #import "KayokoSpringBoardHooks.h"
 
+#import "KayokoActraProvider.h"
+
 #import <CoreFoundation/CoreFoundation.h>
 
 typedef NS_ENUM(NSUInteger, KayokoCoreProcessKind) {
@@ -278,6 +280,9 @@ static void kayokoCorePasteTipPreferencesReloadCallback(CFNotificationCenterRef 
                           callback:kayokoCorePasteFeedbackCallback];
     [self addDarwinObserverForName:(__bridge CFStringRef)kKayokoNotificationKeyPasteWillStart
                           callback:kayokoCorePasteWillStartCallback];
+
+    // 4.3.48: expose show/hide to the Actra gesture tweak when it is installed.
+    [KayokoActraProvider registerIfAvailable];
 }
 
 + (void)installForDruidOrPasted {
